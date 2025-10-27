@@ -1,0 +1,25 @@
+/* style.css */
+
+/* Definisikan font default (sebagai fallback atau override jika perlu) */
+body {
+  font-family: "Inter", sans-serif;
+  /* HAPUS SEMUA ATURAN LAIN DARI BODY LAMA (padding, margin, background) */
+}
+
+/* Style Scrollbar Kustom (Ini boleh tetap ada) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc; /* Warna abu-abu netral */
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bbb; /* Sedikit lebih gelap saat hover */
+}
+
+/* HAPUS SEMUA ATURAN LAMA untuk header, main, footer, h1, h2, ul, li, a, img, blockquote */
+
+/* Anda bisa menambahkan style kustom LAINNYA DI SINI jika diperlukan, */
+/* yang tidak bertabrakan dengan layout Tailwind */
