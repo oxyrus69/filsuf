@@ -7,7 +7,7 @@ const philosophersData = {
     origin: "Jerman",
     schools:
       "Eksistensialisme, Post-strukturalisme, Nihilisme (sering dikaitkan)",
-    imagePath: "../images/nietzsche.jpg",
+    imagePath: "images/nietzsche.jpg",
     bio: "Friedrich Wilhelm Nietzsche adalah seorang filsuf Jerman, kritikus budaya, penyair, dan komponis yang karya-karyanya memberikan pengaruh mendalam pada filsafat Barat dan sejarah intelektual modern. Ia memulai karirnya sebagai filolog klasik sebelum beralih ke filsafat. Kesehatannya yang memburuk memaksanya pensiun dini, namun periode setelahnya justru menjadi masa paling produktifnya, menghasilkan karya-karya ikonik seperti *Thus Spoke Zarathustra*, *Beyond Good and Evil*, dan *On the Genealogy of Morality*. Ia mengalami gangguan mental pada tahun 1889 dan menghabiskan sisa hidupnya dalam perawatan.",
     ideas: [
       {
@@ -73,7 +73,7 @@ const philosophersData = {
     years: "(1788 - 1860)",
     origin: "Jerman",
     schools: "Idealisme Jerman, Pesimisme Filosofis",
-    imagePath: "../images/schopenhauer.jpg",
+    imagePath: "images/schopenhauer.jpg",
     bio: `Arthur Schopenhauer adalah seorang filsuf Jerman yang terkenal
     dengan karya utamanya, *Die Welt als Wille und Vorstellung* (Dunia
     sebagai Kehendak dan Representasi). Ia dikenal karena pandangan
@@ -137,7 +137,7 @@ const philosophersData = {
     years: "(1883 - 1924)",
     origin: "Bohemia (sekarang Ceko), berbahasa Jerman",
     schools: "Modernisme, Eksistensialisme (sering dikaitkan)",
-    imagePath: "../images/kafka.jpg",
+    imagePath: "images/kafka.jpg",
     bio: `Franz Kafka adalah salah satu penulis fiksi berbahasa Jerman
     paling berpengaruh pada abad ke-20. Karya-karyanya, seperti *The
     Metamorphosis*, *The Trial*, dan *The Castle*, seringkali
@@ -194,7 +194,7 @@ const philosophersData = {
     years: "(1821 - 1881)",
     origin: "Rusia",
     schools: "Realisme, Eksistensialisme Kristen",
-    imagePath: "../images/dostoevsky.jpg",
+    imagePath: "images/dostoevsky.jpg",
     bio: `Fyodor Mikhailovich Dostoevsky adalah seorang novelis, penulis
     cerita pendek, esais, dan jurnalis Rusia. Karya-karyanya
     mengeksplorasi psikologi manusia dalam konteks sosial, politik,

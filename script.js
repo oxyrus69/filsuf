@@ -99,21 +99,20 @@ function loadPhilosopherData() {
   }
 }
 
-// Modifikasi event listener DOMContentLoaded
 document.addEventListener("DOMContentLoaded", () => {
-  // Tentukan path relatif
-  const isIndexPage =
-    window.location.pathname === "/" ||
-    window.location.pathname.endsWith("index.html");
-  const isTemplatePage = window.location.pathname.includes(
-    "filsuf-template.html"
-  ); // Cek jika ini halaman template
-  const basePath = isIndexPage ? "" : isTemplatePage ? "" : "../"; // Sesuaikan path
+  // Logika path yang disederhanakan.
+  // Karena index.html dan filsuf-template.html ada di level yang sama,
+  // path-nya selalu relatif dari situ.
+  const basePath = "";
 
   // Muat navbar dan footer
   loadComponent("#navbar-placeholder", `${basePath}_includes/navbar.html`).then(
     () => {
-      // !!! TAMBAHKAN KODE INI SETELAH NAVBAR DIMUAT !!!
+      // Cek apakah ini halaman template
+      const isTemplatePage = window.location.pathname.includes(
+        "filsuf-template.html"
+      );
+
       if (isTemplatePage) {
         const navbarActionPlaceholder = document.getElementById(
           "navbar-action-placeholder"
@@ -125,21 +124,21 @@ document.addEventListener("DOMContentLoaded", () => {
           backButton.className =
             "text-sm font-medium text-gray-600 hover:text-blue-600 transition inline-flex items-center";
           backButton.innerHTML = `
-               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">
-                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-               </svg>
-               Kembali
-           `;
-          // Masukkan tombol ke placeholder
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                    Kembali
+                `;
           navbarActionPlaceholder.appendChild(backButton);
         }
       }
     }
   );
+
   loadComponent("#footer-placeholder", `${basePath}_includes/footer.html`);
 
-  // JIKA INI HALAMAN TEMPLATE, panggil fungsi pemuat data
-  if (isTemplatePage) {
+  // Jika ini halaman template, panggil fungsi pemuat data
+  if (window.location.pathname.includes("filsuf-template.html")) {
     loadPhilosopherData();
   }
 
@@ -147,12 +146,12 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     AOS.init({ duration: 800, once: true });
 
-    // Update tahun footer (pastikan footer sudah dimuat)
+    // Update tahun footer
     const yearElement = document.getElementById("current-year");
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();
     } else {
-      // Coba lagi setelah delay lebih lama jika footer belum ada
+      // Coba lagi setelah delay lebih lama jika footer (dari include) belum ada
       setTimeout(() => {
         const yearElementRetry = document.getElementById("current-year");
         if (yearElementRetry)
@@ -160,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 500);
     }
 
-    // Setup Scroll to Top (pastikan tombol sudah dimuat)
+    // Setup Scroll to Top
     setupScrollToTop();
   }, 100);
 });
